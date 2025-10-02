@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appliance Energy | About Us</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="description" content="About this demo site for COS30045 T03 (static pages, no JS routing).">
+  <style>
+    .lead{font-size:1.05rem}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Go to Home">
+      <img src="./PowerIcon.png" alt="Power icon" class="brand__logo" />
+      <span class="brand__text">Appliance Energy</span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a class="topnav__link" href="index.html">Home</a>
+      <a class="topnav__link" href="televisions.html">Televisions</a>
+      <a class="topnav__link" aria-current="page" href="about.html">About Us</a>
+      <span class="topnav__indicator" style="display:none" aria-hidden="true"></span>
+    </nav>
+  </header>
+
+  <main tabindex="-1">
+    <section class="grid">
+      <article class="card">
+        <h1>About this Website</h1>
+        <p class="lead">This static site presents a concise data story about television energy use for Australian consumers, built for <strong>COS30045 T03: Communicating Data Insights</strong>.</p>
+        <ul>
+          <li><strong>Audience:</strong> Australians buying TVs who want affordable, energy‑efficient, good‑sized models.</li>
+          <li><strong>Goal:</strong> Help buyers balance size, brand, and efficiency using simple visual insights.</li>
+          <li><strong>Data:</strong> Australian Government energy dataset (pre‑processed in prior exercise).</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>What’s on the site?</h2>
+        <ul>
+          <li>Static pages: Home, Televisions, and About Us (no JavaScript routing)</li>
+          <li>Charts exported as images for reliable display</li>
+          <li>Clean, accessible layout with semantic HTML and responsive CSS</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Credits &amp; Acknowledgements</h2>
+        <ul>
+          <li>Design inspired by the supplied power icon.</li>
+          <li>Charts created in Miro and exported as PNG.</li>
+          <li>Built by Ho Sheng Yang.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <span id="year"></span> · Ho Sheng Yang · <span class="ack"> Built with assistance from GenAl for starter code/content</span>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

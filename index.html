@@ -5,34 +5,96 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Appliance Energy | Home</title>
   <link rel="stylesheet" href="./styles.css" />
-  <meta name="description" content="Interactive demo site for appliance energy consumption (Australia).">
+  <meta name="description" content="Static demo site for appliance energy (Australia).">
+  <style>.lead{font-size:1.05rem}</style>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#/" aria-label="Go to Home">
+    <a class="brand" href="index.html" aria-label="Go to Home">
       <img src="./PowerIcon.png" alt="Power icon" class="brand__logo" />
       <span class="brand__text">Appliance Energy</span>
     </a>
-
     <nav class="topnav" aria-label="Primary">
-      <button class="topnav__link" data-route="#/">Home</button>
-      <button class="topnav__link" data-route="#/televisions">Televisions</button>
-      <button class="topnav__link" data-route="#/about">About Us</button>
-      <span class="topnav__indicator" aria-hidden="true"></span>
+      <a class="topnav__link" aria-current="page" href="index.html">Home</a>
+      <a class="topnav__link" href="televisions.html">Televisions</a>
+      <a class="topnav__link" href="about.html">About Us</a>
+      <span class="topnav__indicator" style="display:none" aria-hidden="true"></span>
     </nav>
   </header>
 
-  <main id="app" tabindex="-1">
-    <!-- Routed content will be injected here -->
+  <main tabindex="-1">
+    <section class="grid cols-2">
+      <article class="card">
+        <h1>Welcome to Appliance Energy</h1>
+        <p class="lead">This website showcases a clear, accessible presentation of TV energy insights for Australian consumers.</p>
+        <p>Explore the <strong>Televisions</strong> page for charts and key takeaways. This Home page gives quick context and a small cost estimator.</p>
+        <div class="notice"><strong>Tip:</strong> Energy cost ≈ <code>Power (kW) × Hours × Tariff</code>.</div>
+      </article>
+
+      <article class="card">
+        <h2>Australia’s Energy Rating Label</h2>
+        <ul>
+          <li>Star ratings compare efficiency within similar sizes.</li>
+          <li>The kWh/year estimate helps you compare annual running costs.</li>
+          <li>Real costs depend on usage patterns and your tariff.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Typical Power (very rough)</h2>
+        <table class="table">
+          <thead><tr><th>Appliance</th><th>Typical power</th></tr></thead>
+          <tbody>
+            <tr><td>TV 55″ LED</td><td>80–120 W</td></tr>
+            <tr><td>TV 65″ LED</td><td>120–180 W</td></tr>
+            <tr><td>TV 55″ OLED</td><td>100–180 W</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:.9rem;opacity:.8">*Very rough demo estimates. Real values vary by model, settings, and usage.</p>
+      </article>
+
+      <article class="card">
+        <h2>Quick Cost Estimator</h2>
+        <div class="form-row">
+          <div>
+            <label for="power">Average power (W)</label><br/>
+            <input id="power" type="number" min="1" value="100" />
+          </div>
+          <div>
+            <label for="hours">Daily viewing (hours)</label><br/>
+            <input id="hours" type="number" step="0.1" min="0" value="4" />
+          </div>
+          <div>
+            <label for="tariff">Tariff ($/kWh)</label><br/>
+            <input id="tariff" type="number" step="0.01" min="0" value="0.30" />
+          </div>
+        </div>
+        <p><button id="calcBtn" class="btn">Estimate daily cost</button></p>
+        <p id="result" class="lead"></p>
+      </article>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div>
       <span id="year"></span> · Ho Sheng Yang
-      · <span class="ack">This site was built with my own code plus assistance from GitHub Copilot for ideas and snippets.</span>
+      · <span class="ack">Built with assistance from GenAl for starter code/content</span>
     </div>
   </footer>
 
-  <script src="./script.js"></script>
+  <script>
+    // Year stamp
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Simple estimator
+    document.getElementById('calcBtn').addEventListener('click', () => {
+      const W = parseFloat(document.getElementById('power').value||0);
+      const h = parseFloat(document.getElementById('hours').value||0);
+      const t = parseFloat(document.getElementById('tariff').value||0);
+      const kWh = (W/1000) * h;
+      const cost = kWh * t;
+      document.getElementById('result').textContent = isFinite(cost) ? 
+        `≈ ${kWh.toFixed(2)} kWh · $${cost.toFixed(2)} per day` : '';
+    });
+  </script>
 </body>
 </html>

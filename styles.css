@@ -103,3 +103,5 @@ input[type="number"], select{
   background:var(--paper); padding:1rem; text-align:center; font-size:.95rem;
 }
 .ack{opacity:.85}
+
+img { max-width: 100%; height: auto; }

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Appliance Energy | Televisions</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <meta name="description" content="Television energy insights for Australian consumers (COS30045 T03).">
+  <style>
+    /* Page-specific helpers */
+    .page-subtitle{margin-top:.25rem; opacity:.85}
+    .kicker{font-weight:700; letter-spacing:.3px; text-transform:uppercase; font-size:.8rem; opacity:.8}
+    .chart{display:block; width:100%; max-width:980px; aspect-ratio:16/9; background:#fff; border:1px dashed #ead7b2; border-radius:12px; margin:.5rem 0}
+    .chart__label{font-size:.9rem; opacity:.75; margin:.25rem 0 .5rem}
+    figure{margin:0}
+    figcaption{font-size:.95rem; opacity:.9; margin:.3rem 0 1rem}
+    .lead{font-size:1.05rem}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Go to Home">
+      <img src="./PowerIcon.png" alt="Power icon" class="brand__logo" />
+      <span class="brand__text">Appliance Energy</span>
+    </a>
+
+    <!-- Static nav (no JS router on this page) -->
+    <nav class="topnav" aria-label="Primary">
+      <a class="topnav__link" href="index.html">Home</a>
+      <a class="topnav__link" aria-current="page" href="televisions.html">Televisions</a>
+      <a class="topnav__link" href="about.html">About Us</a>
+      <span class="topnav__indicator" style="display:none" aria-hidden="true"></span>
+    </nav>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section class="grid">
+      <article class="card">
+        <h1>Televisions</h1>
+        <p class="lead">Insights from an Australian Government dataset on TV energy use, helping buyers make smarter choices.</p>
+        <p class="kicker">Audience</p>
+        <ul>
+          <li>Australian consumers buying TVs</li>
+          <li>Want affordable, energy-efficient, good-sized TVs</li>
+          <li>Prefer simple, visual insights over technical detail</li>
+        </ul>
+      </article>
+
+      <!-- Chart 1 -->
+      <article class="card">
+        <h2>Chart 1: What TV screen technologies are available?</h2>
+        <div class="chart__label">Pie Chart</div>
+        <figure>
+          <img src="./Pie1.png" alt="Pie chart of screen technologies"/>
+          <figcaption>Most TVs in Australia are LCD LED, while OLED is less common.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Chart 2 -->
+      <article class="card">
+        <h2>Chart 2: What screen sizes are most frequent?</h2>
+        <div class="chart__label">Bar Chart</div>
+        <figure>
+          <img src="./Bar1.png" alt="Bar chart of screen size frequency"/>
+          <figcaption>55-inch is the most common size, followed by mid-range sizes around 42–50 inches.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Chart 3 -->
+      <article class="card">
+        <h2>Chart 3: Which brands dominate the market?</h2>
+        <div class="chart__label">Bar Chart</div>
+        <figure>
+          <img src="./Bar2.png" alt="Bar chart of brand counts"/>
+          <figcaption>Samsung, Kogan, and LG dominate the market with the largest number of models.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Chart 4 -->
+      <article class="card">
+        <h2>Chart 4: Which screen types use the least power?</h2>
+        <div class="chart__label">Bar Chart</div>
+        <figure>
+          <img src="./Bar3.png" alt="Bar chart of median power by screen tech"/>
+          <figcaption>LCD TVs consume the least power, while OLED uses slightly more.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Chart 5 -->
+      <article class="card">
+        <h2>Chart 5: How does screen size affect power use?</h2>
+        <div class="chart__label">Scatter Plot</div>
+        <figure>
+          <img src="./Plot1.png" alt="Scatter of screen size versus average mode power"/>
+          <figcaption>Larger TVs use more power — the relationship is clearly positive.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Chart 6 -->
+      <article class="card">
+        <h2>Chart 6: What is the relationship between star rating and screen size?</h2>
+        <div class="chart__label">Scatter Plot</div>
+        <figure>
+          <img src="./Plot2.png" alt="Scatter of star rating index versus screen size"/>
+          <figcaption>Star ratings are fairly distributed across all sizes; bigger TVs can still be efficient.</figcaption>
+        </figure>
+
+        <h3>Conclusion</h3>
+        <p>When choosing a TV, balance size, brand, and efficiency. A 55-inch LED TV is common and energy-smart for most households.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <script>document.write(new Date().getFullYear())</script> · Ho Sheng Yang · <span class="ack">Built with assistance from GenAl for starter code/content</span>
+    </div>
+  </footer>
+</body>
+</html>
